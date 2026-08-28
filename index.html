@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>😈 THE MOST ANNOYING WEBSITE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #00ff00;
+            transition: background 0.2s;
+        }
+
+        h1 {
+            margin-top: 60px;
+            font-size: 50px;
+        }
+
+        #subtitle {
+            font-size: 22px;
+        }
+
+        #button {
+            position: absolute;
+            padding: 20px 40px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            background: red;
+            color: white;
+            cursor: pointer;
+            transition: 0.08s;
+        }
+
+        #message {
+            margin-top: 40px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        #counter {
+            font-size: 20px;
+        }
+
+        #popup {
+            display: none;
+            position: fixed;
+            width: 350px;
+            padding: 30px;
+            background: white;
+            border: 8px solid red;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px black;
+            z-index: 999;
+        }
+
+        #popup button {
+            padding: 12px 25px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .shake {
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(3px, 3px); }
+            25% { transform: translate(-3px, -3px); }
+            50% { transform: translate(3px, -3px); }
+            75% { transform: translate(-3px, 3px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        #fakeLoading {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: black;
+            color: white;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        #bar {
+            width: 400px;
+            max-width: 80%;
+            height: 30px;
+            border: 2px solid white;
+        }
+
+        #progress {
+            height: 100%;
+            width: 0%;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>😇 COMPLETELY NORMAL WEBSITE</h1>
+
+<p id="subtitle">
+    There is absolutely nothing annoying here.
+</p>
+
+<p id="message">
+    Click the red button to receive ₹1 Crore 💰
+</p>
+
+<p id="counter">
+    Attempts: 0
+</p>
+
+<button id="button">CLICK ME 😇</button>
+
+<div id="popup">
+
+    <h2>🎉 CONGRATULATIONS!</h2>
+
+    <p>You have won...</p>
+
+    <h1>₹0 😂</h1>
+
+    <p>Unfortunately, your prize has disappeared.</p>
+
+    <button id="close">CLOSE</button>
+
+</div>
+
+<div id="fakeLoading">
+
+    <h1 id="loadingText">HACKING YOUR COMPUTER... 😈</h1>
+
+    <div id="bar">
+        <div id="progress"></div>
+    </div>
+
+    <p id="percent">0%</p>
+
+</div>
+
+<script>
+
+const button = document.getElementById("button");
+const message = document.getElementById("message");
+const counter = document.getElementById("counter");
+
+let attempts = 0;
+
+const insults = [
+    "😂 Nice try!",
+    "HAHA! TOO SLOW!",
+    "Bro missed again 💀",
+    "Are you even clicking?",
+    "ERROR 404: Skill not found",
+    "Try harder 😈",
+    "Almost... SIKE!",
+    "Your mouse needs therapy 😂",
+    "You really thought you could catch me?",
+    "NOPE NOPE NOPE!",
+    "HAHAHAHAHAHA!",
+    "Touch grass 🌱",
+    "Bro is fighting a button 💀",
+    "Skill issue detected 🚨",
+    "WHY ARE YOU STILL TRYING?"
+];
+
+function moveButton() {
+
+    let maxX = window.innerWidth - button.offsetWidth;
+    let maxY = window.innerHeight - button.offsetHeight;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+
+    message.innerText =
+        insults[Math.floor(Math.random() * insults.length)];
+
+    document.body.style.background =
+        `hsl(${Math.random() * 360}, 100%, 60%)`;
+}
+
+
+// Button runs away
+button.addEventListener("mouseover", function() {
+
+    attempts++;
+
+    counter.innerText =
+        "Attempts: " + attempts;
+
+    moveButton();
+
+    if (attempts === 5) {
+        message.innerText = "STOP CHASING THE BUTTON 😂";
+    }
+
+    if (attempts === 10) {
+        document.body.classList.add("shake");
+
+        setTimeout(() => {
+            document.body.classList.remove("shake");
+        }, 1000);
+    }
+
+});
+
+
+// Fake click
+button.addEventListener("click", function() {
+
+    attempts++;
+
+    counter.innerText =
+        "Attempts: " + attempts;
+
+    message.innerText =
+        "😱 WAIT... YOU ACTUALLY CLICKED IT?!";
+
+    setTimeout(() => {
+
+        document.getElementById("popup").style.display =
+            "block";
+
+    }, 500);
+
+});
+
+
+// Popup close button also escapes
+document.getElementById("close").addEventListener("mouseover", function() {
+
+    this.style.position = "absolute";
+
+    this.style.left =
+        Math.random() * 250 + "px";
+
+    this.style.top =
+        Math.random() * 150 + "px";
+
+});
+
+
+// Close popup
+document.getElementById("close").addEventListener("click", function() {
+
+    document.getElementById("popup").style.display =
+        "none";
+
+    message.innerText =
+        "HAHA! YOU ESCAPED... OR DID YOU? 😈";
+
+    setTimeout(startLoading, 1000);
+
+});
+
+
+// Fake loading screen
+function startLoading() {
+
+    const screen =
+        document.getElementById("fakeLoading");
+
+    const progress =
+        document.getElementById("progress");
+
+    const percent =
+        document.getElementById("percent");
+
+    const loadingText =
+        document.getElementById("loadingText");
+
+    screen.style.display = "flex";
+
+    let value = 0;
+
+    let interval = setInterval(() => {
+
+        value++;
+
+        progress.style.width = value + "%";
+        percent.innerText = value + "%";
+
+        if (value === 30) {
+            loadingText.innerText =
+                "Deleting your homework... 😂";
+        }
+
+        if (value === 60) {
+            loadingText.innerText =
+                "Stealing your snacks... 🍪";
+        }
+
+        if (value === 80) {
+            loadingText.innerText =
+                "Downloading more RAM... 💀";
+        }
+
+        if (value === 99) {
+            loadingText.innerText =
+                "JUST KIDDING 😂";
+        }
+
+        if (value >= 100) {
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                screen.style.display = "none";
+
+                message.innerText =
+                    "😂 NOTHING HAPPENED!";
+
+                moveButton();
+
+            }, 1500);
+        }
+
+    }, 50);
+}
+
+
+// Randomly change the page title
+setInterval(() => {
+
+    const titles = [
+        "😂 CLICK ME!",
+        "😈 HAHAHA",
+        "💀 WHY?",
+        "🚨 ERROR!",
+        "😂 YOU CAN'T WIN",
+        "😵 STOP!",
+        "🤡 SKILL ISSUE"
+    ];
+
+    document.title =
+        titles[Math.floor(Math.random() * titles.length)];
+
+}, 700);
+
+
+// Random messages
+setInterval(() => {
+
+    if (Math.random() > 0.5) {
+
+        message.innerText =
+            insults[Math.floor(Math.random() * insults.length)];
+
+    }
+
+}, 2000);
+
+
+// Initial position
+moveButton();
+
+</script>
+
+</body>
+</html>
